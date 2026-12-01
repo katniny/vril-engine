@@ -263,7 +263,7 @@ void Host_WriteConfiguration (void)
 // config.cfg cvars
 	if (host_initialized && !isDedicated)
 	{
-		f = fopen(va("%s/%sconfig.cfg%s", com_gamedir, FILE_SPECIAL_PREFIX, FILE_SPECIAL_SUFFIX), "w");
+		f = fopen(va("%s/%sconfig.cfg%s", com_writedir, FILE_SPECIAL_PREFIX, FILE_SPECIAL_SUFFIX), "w");
 		if (!f)
 		{
 			Con_Printf ("Couldn't write config.cfg.\n");

@@ -246,9 +246,9 @@ void Con_Init (void)
 
 	if (con_debuglog)
 	{
-		if (strlen (com_gamedir) < (MAXGAMEDIRLEN - strlen (t2)))
+		if (strlen (com_writedir) < (MAXGAMEDIRLEN - strlen (t2)))
 		{
-			sprintf (debuglogfile, "%s%s", com_gamedir, t2);
+			sprintf (debuglogfile, "%s%s", com_writedir, t2);
 			remove (debuglogfile);
 		}
 	}
