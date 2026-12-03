@@ -1216,7 +1216,6 @@ typedef struct
 
 char    com_cachedir[MAX_OSPATH];
 char    com_gamedir[MAX_OSPATH];
-char	com_writedir[MAX_OSPATH]; // for flatpak, gets set to com_gamedir outside of it.
 
 searchpath_t    *com_searchpaths = NULL;	// JPG 3.20 - added NULL
 searchpath_t	*com_verifypaths = NULL;	// JPG 3.20 - use original game directory for verify path
@@ -1845,19 +1844,6 @@ void COM_AddGameDirectory(char *dir)
 	unsigned int path_id = com_searchpaths ? com_searchpaths->path_id + 1 : 1;
 
 	Q_strncpyz(com_gamedir, dir, sizeof(com_gamedir));
-
-	char *flatpak_id = getenv("FLATPAK_ID");
-	char *xdg_data_home = getenv("XDG_DATA_HOME");
-
-	if (flatpak_id && xdg_data_home && *xdg_data_home)
-	{
-		snprintf(com_writedir, sizeof(com_writedir), "%s", xdg_data_home);
-	}
-	else
-	{
-		snprintf(com_writedir, sizeof(com_writedir), "%s", com_gamedir);
-	}
-
 	search = Z_Malloc(sizeof(searchpath_t));
 	search->path_id = path_id;
 	Q_strncpyz(search->filename, dir, sizeof(search->filename));

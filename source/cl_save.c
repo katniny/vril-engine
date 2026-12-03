@@ -48,7 +48,11 @@ void CL_ResetLocalSaveSession(void)
 
 static qboolean CL_LocalSavePath(char *path, size_t size, qboolean locker, const char *key)
 {
-	return COM_BuildFilePath(path, size, com_writedir, va("data/%s/%s.json", locker ? "locker" : "bank", key));
+	#ifdef PLATFORM_SDL
+	return COM_BuildFilePath(path, size, Sys_GetUserDataDirectory(), va("data/%s/%s.json", locker ? "locker" : "bank", key));
+	#else
+	return COM_BuildFilePath(path, size, com_gamedir, va("data/%s/%s.json", locker ? "locker" : "bank", key));
+	#endif
 }
 
 static qboolean CL_ReadLocalSave(char *path, char *data, size_t size)

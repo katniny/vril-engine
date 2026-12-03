@@ -118,13 +118,23 @@ AssetCache_FileCRC(FILE * file, size_t size, uint32_t * result)
 qboolean
 AssetCache_Enabled(void)
 {
-    return initialized && asset_cache.value != 0 && com_writedir[0];
+    return initialized && asset_cache.value != 0 && com_gamedir[0];
 }
 
 static qboolean
 Cache_Directory(char * directory, size_t size)
 {
-    int count = snprintf(directory, size, "%s/_cache/%s", com_writedir, STRINGIFY_MACRO(PLATFORM_DIRECTORY));
+    #ifdef PLATFORM_SDL
+    const char * base_directory = Sys_GetUserDataDirectory();
+    #else
+    const char * base_directory = com_gamedir;
+    #endif
+
+    int count;
+    if (!base_directory)
+        return false;
+    count = snprintf(directory, size, "%s/_cache/%s",
+        base_directory, STRINGIFY_MACRO(PLATFORM_DIRECTORY));
 
     return count > 0 && (size_t) count < size;
 }
@@ -1072,7 +1082,7 @@ Cache_ReadConfiguration(void)
     FILE * file;
     int i;
 
-    snprintf(path, sizeof(path), "%s/%sconfig.cfg%s", com_writedir, FILE_SPECIAL_PREFIX, FILE_SPECIAL_SUFFIX);
+    snprintf(path, sizeof(path), "%s/%sconfig.cfg%s", com_gamedir, FILE_SPECIAL_PREFIX, FILE_SPECIAL_SUFFIX);
     file = fopen(path, "rb");
     if (file) {
         while (fgets(line, sizeof(line), file)) {
@@ -1143,7 +1153,7 @@ AssetCache_BeginBuild(void)
     build.scanning   = true;
     build_search     = build_search_root = com_searchpaths;
     build_pack_index = 0;
-    Q_strlcpy(build_game, com_writedir, sizeof(build_game));
+    Q_strlcpy(build_game, com_gamedir, sizeof(build_game));
     Q_strlcpy(build.status, "Counting cacheable assets...", sizeof(build.status));
     if (Cache_Ensure(false) && archive.legacy && (legacy_import = Sys_OpenDirectory(archive.directory)))
         Q_strlcpy(build.status, "Importing existing cache entries.", sizeof(build.status));
@@ -1245,7 +1255,7 @@ AssetCache_BuildFrame(void)
     if (!build.active)
         return;
 
-    if (!AssetCache_Enabled() || strcmp(build_game, com_writedir) || build_search_root != com_searchpaths) {
+    if (!AssetCache_Enabled() || strcmp(build_game, com_gamedir) || build_search_root != com_searchpaths) {
         AssetCache_CancelBuild();
         return;
     }

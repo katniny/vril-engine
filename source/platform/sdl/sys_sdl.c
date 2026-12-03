@@ -14,8 +14,34 @@
 #define DEFAULT_MEMORY_MB 128
 
 static FILE *sys_handles[MAX_HANDLES];
+static char *sys_user_data_directory = NULL;
+static qboolean sys_user_data_directory_owned = false;
 qboolean isDedicated;
 qboolean sdl_running = true;
+
+static qboolean Sys_GetUserDataPath(const char *path, char *output, size_t output_size)
+{
+	const char *relative_path;
+	size_t game_dir_length;
+	int length;
+
+	if (!path || !sys_user_data_directory || !output || output_size == 0)
+		return false;
+
+	// only redirect paths belonging to ./nzp/
+	if (strncmp(path, "./nzp/", 6) != 0 && strncmp(path, "nzp/", 4) != 0)
+		return false;
+
+	relative_path = path[0] == '.' ? path + 6 : path + 4;
+	game_dir_length = strlen(sys_user_data_directory);
+
+	length = snprintf(
+		output, output_size, "%s%s%s", sys_user_data_directory, game_dir_length > 0 && 
+		sys_user_data_directory[game_dir_length - 1] == '/' ? "" : "/", relative_path
+	);
+
+	return length >= 0 && (size_t)length < output_size;
+}
 
 static qboolean SDL_ArgumentsRequestHeadless(int argc, char **argv)
 {
@@ -49,9 +75,21 @@ static int Sys_FileLength(FILE *file)
 
 int Sys_FileOpenRead(char *path, int *handle)
 {
-	FILE *file = fopen(path, "rb");
+	FILE *file;
+	char user_path[MAX_OSPATH * 2];
 	int index;
-	if (!file) { *handle = -1; return -1; }
+	if (Sys_GetUserDataPath(path, user_path, sizeof(user_path)))
+		file = fopen(user_path, "rb");
+	else
+		file = NULL;
+
+	if (!file)
+		file = fopen(path, "rb");
+
+	if (!file) {
+		*handle = -1;
+		return -1;
+	}
 	index = Sys_FindHandle();
 	sys_handles[index] = file;
 	*handle = index;
@@ -60,9 +98,17 @@ int Sys_FileOpenRead(char *path, int *handle)
 
 int Sys_FileOpenWrite(char *path)
 {
-	FILE *file = fopen(path, "wb");
+	FILE *file;
+	char user_path[MAX_OSPATH * 2];
 	int index;
-	if (!file) Sys_Error("Error opening %s: %s", path, strerror(errno));
+	if (Sys_GetUserDataPath(path, user_path, sizeof(user_path)))
+		path = user_path;
+	file = fopen(path, "wb");
+	if (!file) {
+		fprintf(stderr, "Sys_FileOpenWrite failed: %s (errno: %d, %s)\n",
+			path, errno, strerror(errno));
+		Sys_Error("Error opening %s: %s", path, strerror(errno));
+	}
 	index = Sys_FindHandle();
 	sys_handles[index] = file;
 	return index;
@@ -102,6 +148,11 @@ int Sys_ReadDirectory(sys_directory_t *directory, char *name, size_t size)
 void Sys_CloseDirectory(sys_directory_t *directory)
 {
 	closedir((DIR *)directory);
+}
+
+const char *Sys_GetUserDataDirectory(void)
+{
+	return sys_user_data_directory;
 }
 
 void Sys_mkdir(char *path)
@@ -388,6 +439,25 @@ int main(int argc, char **argv)
 		return 1;
 	}
 	Key_SetPlatformKeyConversion(SDL_StringToKeynum, SDL_KeynumToString);
+
+	const char *flatpak_id = getenv("FLATPAK_ID");
+	if (flatpak_id && flatpak_id[0] != '\0')
+	{
+		sys_user_data_directory = SDL_GetPrefPath("nzp-team", "nzportable");
+		if (!sys_user_data_directory)
+		{
+			fprintf(stderr, "SDL_GetPrefPath failed: %s\n", SDL_GetError());
+			SDL_Quit();
+			return 1;
+		}
+		sys_user_data_directory_owned = true;
+	}
+	else
+	{
+		sys_user_data_directory = com_gamedir;
+		sys_user_data_directory_owned = false;
+	}
+
 	parms.membase = Startup_AllocateHeap(&startup, DEFAULT_MEMORY_MB * 1024 * 1024,
 		&heap_size, startup_error, sizeof(startup_error));
 	if (!parms.membase) {
@@ -413,6 +483,9 @@ int main(int argc, char **argv)
 		Host_Shutdown();
 	free(parms.membase);
 	Startup_FreeArguments(&startup);
+	if (sys_user_data_directory_owned)
+		SDL_free(sys_user_data_directory);
+	sys_user_data_directory = NULL;
 	SDL_Quit();
 	return 0;
 }

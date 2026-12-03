@@ -246,11 +246,22 @@ void Con_Init (void)
 
 	if (con_debuglog)
 	{
-		if (strlen (com_writedir) < (MAXGAMEDIRLEN - strlen (t2)))
+	#ifdef PLATFORM_SDL
+		const char *user_data_dir = Sys_GetUserDataDirectory();
+
+		if (user_data_dir &&
+			snprintf(debuglogfile, sizeof(debuglogfile),
+				"%s/condebug.log", user_data_dir) < sizeof(debuglogfile))
 		{
-			sprintf (debuglogfile, "%s%s", com_writedir, t2);
-			remove (debuglogfile);
+			remove(debuglogfile);
 		}
+	#else
+		if (strlen(com_gamedir) < (MAXGAMEDIRLEN - strlen(t2)))
+		{
+			sprintf(debuglogfile, "%s%s", com_gamedir, t2);
+			remove(debuglogfile);
+		}
+	#endif
 	}
 
 	con_text = Hunk_AllocName (CON_TEXTSIZE, "context");

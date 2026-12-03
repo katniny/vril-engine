@@ -263,7 +263,12 @@ void Host_WriteConfiguration (void)
 // config.cfg cvars
 	if (host_initialized && !isDedicated)
 	{
-		f = fopen(va("%s/%sconfig.cfg%s", com_writedir, FILE_SPECIAL_PREFIX, FILE_SPECIAL_SUFFIX), "w");
+		#ifdef PLATFORM_SDL
+			f = fopen(va("%s/config.cfg", Sys_GetUserDataDirectory()), "w");
+		#else
+			f = fopen(va("%s/%sconfig.cfg%s", com_gamedir, FILE_SPECIAL_PREFIX, FILE_SPECIAL_SUFFIX), "w");
+		#endif
+
 		if (!f)
 		{
 			Con_Printf ("Couldn't write config.cfg.\n");

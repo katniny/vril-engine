@@ -39,6 +39,9 @@ modules:
         only-arches:
           - x86_64
       - type: file
+        path: build/sdl/nzportable
+        dest-filename: nzportable64
+      - type: file
         path: source/platform/sdl/flatpak/setup.ini
         dest-filename: setup.ini
       - type: file
