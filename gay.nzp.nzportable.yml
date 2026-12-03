@@ -2,7 +2,7 @@ app-id: gay.nzp.nzportable
 runtime: org.freedesktop.Platform
 runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
-command: nzportable-launcher
+command: nzp-launcher
 
 finish-args:
 - --share=ipc
@@ -30,16 +30,17 @@ modules:
       - mkdir -p /app/bin/nzp
       - install -Dm755 nzportable64 /app/bin/nzportable64
       - find . -mindepth 1 -maxdepth 1 ! -name nzportable64 -exec cp -a {} /app/bin/nzp/ \;
-      - |
-        cat > /app/bin/nzportable-launcher <<'EOF'
-        #!/bin/sh
-        cd /app/bin || exit 1
-        exec /app/bin/nzportable64 "$@"
-        EOF
-      - chmod +x /app/bin/nzportable-launcher
+      - install -Dm644 setup.ini /app/bin/setup.ini
+      - install -Dm755 nzp-launcher /app/bin/nzp-launcher
     sources:
       - type: archive
         url: https://github.com/nzp-team/nzportable/releases/download/nightly/nzportable-linux64.zip
-        sha256: 4ffdc2284a6751b676c2f7913c3605cefd8d3f64e9b72063fefc656ae8b96a9a
+        sha256: 9e2b38fb8dd3fca8348880f5c74244df2d1b68604b6869a5d6ee4c510aa91c3a
         only-arches:
           - x86_64
+      - type: file
+        path: source/platform/sdl/flatpak/setup.ini
+        dest-filename: setup.ini
+      - type: file
+        path: source/platform/sdl/flatpak/nzp-launcher
+        dest-filename: nzp-launcher
