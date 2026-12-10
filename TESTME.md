@@ -1,16 +1,19 @@
-on non-flatpak & flatpak systems, make sure the following aren't borked:
 - [ ] asset cache
-    - [ ] works on non-flatpak
-    - [ ] works on flatpak
 - [ ] locker
-    - [ ] works on non-flatpak
-    - [ ] works on flatpak
 - [ ] bank
-    - [ ] works on non-flatpak
-    - [ ] works on flatpak
 - [ ] console debug
-    - [ ] works on non-flatpak
-    - [ ] works on flatpak
 - [ ] settings
-    - [ ] works on non-flatpak
-    - [ ] works on flatpak
+
+the following needs implemented & tested on (if similar/exact implementation is approved):
+- [ ] windows
+- [ ] linux
+~~- [ ] web ~~
+- [ ] ps2
+- [ ] ps3
+- [ ] ti nspire (may need help)
+- [ ] psp
+- [ ] ps4
+- [ ] 3ds
+- [ ] switch
+- [ ] xbox
+- [ ] xbox 360 (may need help)

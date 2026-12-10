@@ -24,6 +24,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include <ctype.h>
 #include <stdint.h>
 #include <limits.h>
+#include "filesystem.h"
 
 #define NUM_SAFE_ARGVS  7
 
@@ -1960,6 +1961,8 @@ void COM_InitFilesystem (void)
 //
 	COM_AddGameDirectory (va("%s/"GAMENAME, basedir) );
 	strcpy (com_gamedir, va("%s/"GAMENAME, basedir));
+	if (!FS_Init())
+		Sys_Error("Failed to initialize filesystem paths");
 	
 	//johnfitz -- track number of mission packs added
 	//since we don't want to allow the "game" command to strip them away
