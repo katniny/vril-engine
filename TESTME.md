@@ -1,0 +1,16 @@
+on non-flatpak & flatpak systems, make sure the following aren't borked:
+- [ ] asset cache
+    - [ ] works on non-flatpak
+    - [ ] works on flatpak
+- [ ] locker
+    - [ ] works on non-flatpak
+    - [ ] works on flatpak
+- [ ] bank
+    - [ ] works on non-flatpak
+    - [ ] works on flatpak
+- [ ] console debug
+    - [ ] works on non-flatpak
+    - [ ] works on flatpak
+- [ ] settings
+    - [ ] works on non-flatpak
+    - [ ] works on flatpak
