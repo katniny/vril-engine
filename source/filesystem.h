@@ -1,6 +1,5 @@
 #ifndef FILESYSTEM_H
 #define FILESYSTEM_H
-
 #include "nzportable_def.h"
 
 typedef enum {

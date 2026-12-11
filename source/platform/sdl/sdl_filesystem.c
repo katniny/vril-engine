@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "filesystem.h"
 #include <common.h>
+#include "nzportable_def.h"
 
 #if !defined(_WIN32)
     #include <unistd.h>

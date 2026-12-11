@@ -1911,6 +1911,28 @@ void COM_GetFolder (char *in, char *out)
 
 /*
 ================
+COM_AddUserDirectory
+adds an additional path to com_searchpaths so both read/write directories
+can host files important to nzp.
+
+this is important since nzp.rc tries to run exec default.cfg and exec config.cfg,
+but config.cfg is never found because on flatpak, it is not in ./nzp like searchpath expects it
+to be so settings dont properly load
+================
+*/
+void COM_AddUserDirectory(char *dir)
+{
+	searchpath_t *search;
+	search = Z_Malloc(sizeof(searchpath_t));
+	search->path_id = com_searchpaths ? com_searchpaths->path_id : 1;
+	Q_strncpyz(search->filename, dir, sizeof(search->filename));
+	search->pack = NULL;
+	search->next = com_searchpaths;
+	com_searchpaths = search;
+}
+
+/*
+================
 COM_InitFilesystem
 ================
 */
@@ -1963,6 +1985,8 @@ void COM_InitFilesystem (void)
 	strcpy (com_gamedir, va("%s/"GAMENAME, basedir));
 	if (!FS_Init())
 		Sys_Error("Failed to initialize filesystem paths");
+	if (strcmp(FS_GetPath(FS_PATH_WRITABLE), com_gamedir) != 0)
+		COM_AddUserDirectory((char *)FS_GetPath(FS_PATH_WRITABLE));
 	
 	//johnfitz -- track number of mission packs added
 	//since we don't want to allow the "game" command to strip them away

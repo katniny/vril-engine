@@ -1,19 +1,114 @@
-- [ ] asset cache
-- [ ] locker
-- [ ] bank
-- [ ] console debug
-- [ ] settings
-
 the following needs implemented & tested on (if similar/exact implementation is approved):
-- [ ] windows
-- [ ] linux
+- [x] win/linux
+    - [x] asset cache
+    - [x] locker
+    - [x] bank
+    - [x] console debug
+    - [x] settings
+    - [x] music in-game
+    - [x] loading music
+    - [x] beta nzp waypoints
+    - [x] map finder
+    - [x] game version
+
 ~~- [ ] web ~~
+
 - [ ] ps2
+    - [ ] asset cache
+    - [ ] locker
+    - [ ] bank
+    - [ ] console debug
+    - [ ] settings
+    - [ ] music in-game
+    - [ ] loading music
+    - [ ] beta nzp waypoints
+    - [ ] map finder
+    - [ ] game version
 - [ ] ps3
+    - [ ] asset cache
+    - [ ] locker
+    - [ ] bank
+    - [ ] console debug
+    - [ ] settings
+    - [ ] music in-game
+    - [ ] loading music
+    - [ ] beta nzp waypoints
+    - [ ] map finder
+    - [ ] game version
 - [ ] ti nspire (may need help)
+    - [ ] asset cache
+    - [ ] locker
+    - [ ] bank
+    - [ ] console debug
+    - [ ] settings
+    - [ ] music in-game
+    - [ ] loading music
+    - [ ] beta nzp waypoints
+    - [ ] map finder
+    - [ ] game version
 - [ ] psp
+    - [ ] asset cache
+    - [ ] locker
+    - [ ] bank
+    - [ ] console debug
+    - [ ] settings
+    - [ ] music in-game
+    - [ ] loading music
+    - [ ] beta nzp waypoints
+    - [ ] map finder
+    - [ ] game version
 - [ ] ps4
+    - [ ] asset cache
+    - [ ] locker
+    - [ ] bank
+    - [ ] console debug
+    - [ ] settings
+    - [ ] music in-game
+    - [ ] loading music
+    - [ ] beta nzp waypoints
+    - [ ] map finder
+    - [ ] game version
 - [ ] 3ds
+    - [ ] asset cache
+    - [ ] locker
+    - [ ] bank
+    - [ ] console debug
+    - [ ] settings
+    - [ ] music in-game
+    - [ ] loading music
+    - [ ] beta nzp waypoints
+    - [ ] map finder
+    - [ ] game version
 - [ ] switch
+    - [ ] asset cache
+    - [ ] locker
+    - [ ] bank
+    - [ ] console debug
+    - [ ] settings
+    - [ ] music in-game
+    - [ ] loading music
+    - [ ] beta nzp waypoints
+    - [ ] map finder
+    - [ ] game version
 - [ ] xbox
+    - [ ] asset cache
+    - [ ] locker
+    - [ ] bank
+    - [ ] console debug
+    - [ ] settings
+    - [ ] music in-game
+    - [ ] loading music
+    - [ ] beta nzp waypoints
+    - [ ] map finder
+    - [ ] game version
 - [ ] xbox 360 (may need help)
+    - [ ] asset cache
+    - [ ] locker
+    - [ ] bank
+    - [ ] console debug
+    - [ ] settings
+    - [ ] music in-game
+    - [ ] loading music
+    - [ ] beta nzp waypoints
+    - [ ] map finder
+    - [ ] game version
